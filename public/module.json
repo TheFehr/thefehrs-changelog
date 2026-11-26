@@ -1,0 +1,26 @@
+{
+  "id": "thefehrs-changelog",
+  "title": "TheFehr's Changelog",
+  "description": "Shows release notes after modules update.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "TheFehr",
+      "url": "https://github.com/TheFehr"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "library": true,
+  "esmodules": ["main.js"],
+  "styles": ["styles/changelog.css"],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}

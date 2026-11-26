@@ -1,0 +1,34 @@
+<div class="tfc-window">
+  <div class="tfc-body">
+    {{#if tabs.length}}
+      <nav class="tfc-tabs">
+        {{#each tabs}}
+          <button
+            type="button"
+            class="tfc-tab {{cssClass}}"
+            data-action="selectModule"
+            data-module="{{id}}"
+          >
+            <span>{{title}}</span>
+            <small>{{versions}}</small>
+          </button>
+        {{/each}}
+      </nav>
+      <section class="tfc-notes">
+        {{#each sections}}
+          <h2>{{version}}</h2>
+          {{{html}}}
+        {{/each}}
+      </section>
+    {{else}}
+      <p class="tfc-empty">{{localize "THEFEHRS_CHANGELOG.Empty"}}</p>
+    {{/if}}
+  </div>
+  <footer class="tfc-footer">
+    <label>
+      <input type="checkbox" name="showAfterUpdates" {{checked showAfterUpdates}} />
+      {{localize "THEFEHRS_CHANGELOG.ShowAfterUpdates"}}
+    </label>
+    <button type="button" data-action="close">{{localize "Close"}}</button>
+  </footer>
+</div>

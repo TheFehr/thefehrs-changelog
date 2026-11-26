@@ -1,0 +1,10 @@
+.idea/
+node_modules/
+coverage/
+dist/
+.env
+.foundry_cache/
+.foundry_test_data/
+test-results/
+playwright-report/
+e2e/.auth/

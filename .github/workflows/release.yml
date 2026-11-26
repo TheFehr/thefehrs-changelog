@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: ".tool-versions"
+      - run: npm ci
+      - run: npm run fmt:check
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+
+      - name: Set release information in module.json
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          [ "$(jq -r .version public/module.json)" = "$VERSION" ] || {
+            echo "::error::Tag $GITHUB_REF_NAME does not match the version in public/module.json."
+            exit 1
+          }
+          URL="https://github.com/$GITHUB_REPOSITORY"
+          jq --arg url "$URL" \
+             --arg manifest "$URL/releases/latest/download/module.json" \
+             --arg download "$URL/releases/download/$GITHUB_REF_NAME/thefehrs-changelog.zip" \
+             '.url = $url | .manifest = $manifest | .download = $download' \
+             dist/module.json > module.json.tmp && mv module.json.tmp dist/module.json
+
+      - name: Zip the distribution folder
+        run: cd dist && zip -r ../thefehrs-changelog.zip .
+
+      - uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
+        with:
+          artifacts: "thefehrs-changelog.zip,dist/module.json"
+          generateReleaseNotes: true
+          token: ${{ secrets.GITHUB_TOKEN }}

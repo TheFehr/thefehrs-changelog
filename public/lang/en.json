@@ -1,0 +1,9 @@
+{
+  "THEFEHRS_CHANGELOG": {
+    "Title": "What's New",
+    "View": "View changelogs",
+    "ViewHint": "Release notes of all modules that provide them.",
+    "ShowAfterUpdates": "Show after updates",
+    "Empty": "No changelogs to show."
+  }
+}

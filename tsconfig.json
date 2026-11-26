@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["@league-of-foundry-developers/foundry-vtt-types", "vite/client"],
+    "paths": {
+      "fvtt-types/configuration": [
+        "./node_modules/@league-of-foundry-developers/foundry-vtt-types/src/configuration/index.d.mts"
+      ]
+    }
+  },
+  "include": ["src/**/*", "tests/**/*"]
+}
