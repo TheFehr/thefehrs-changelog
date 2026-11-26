@@ -48,3 +48,30 @@ jobs:
           artifacts: "thefehrs-changelog.zip,dist/module.json"
           generateReleaseNotes: true
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Notify Foundry VTT Package Release
+        env:
+          FOUNDRY_API_TOKEN: ${{ secrets.FOUNDRY_API_TOKEN }}
+        run: |
+          [ -n "$FOUNDRY_API_TOKEN" ] || {
+            echo "::error::FOUNDRY_API_TOKEN is empty or not set."
+            exit 1
+          }
+          URL="https://github.com/$GITHUB_REPOSITORY"
+          PAYLOAD=$(jq --arg manifest "$URL/releases/download/$GITHUB_REF_NAME/module.json" \
+                       --arg notes "$URL/releases/tag/$GITHUB_REF_NAME" \
+            '{
+              id: .id,
+              "dry-run": false,
+              release: {
+                version: .version,
+                manifest: $manifest,
+                notes: $notes,
+                compatibility: .compatibility
+              }
+            }' dist/module.json)
+          curl -sS --fail-with-body --connect-timeout 10 --max-time 30 \
+            -X POST "https://foundryvtt.com/_api/packages/release_version/" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: $FOUNDRY_API_TOKEN" \
+            -d "$PAYLOAD"
