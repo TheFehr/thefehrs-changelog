@@ -51,10 +51,10 @@ jobs:
 
       - name: Notify Foundry VTT Package Release
         env:
-          FOUNDRY_API_TOKEN: ${{ secrets.FOUNDRY_API_TOKEN }}
+          FOUNDRY_API_TOKEN: ${{ secrets.FOUNDRY_API_KEY }}
         run: |
           [ -n "$FOUNDRY_API_TOKEN" ] || {
-            echo "::error::FOUNDRY_API_TOKEN is empty or not set."
+            echo "::error::The FOUNDRY_API_KEY secret is empty or not set."
             exit 1
           }
           URL="https://github.com/$GITHUB_REPOSITORY"
